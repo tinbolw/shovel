@@ -1,6 +1,6 @@
 {
 	"dependencies": {
-		"discord.js": "^14.18.0"
+		"discord.js": "^14.28.1"
 	},
 	"scripts": {
 		"dev": "tsx --env-file=.env ./src/deploy-guild.ts && tsx --env-file=.env ./src/index.ts",
