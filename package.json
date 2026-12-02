@@ -3,8 +3,10 @@
 		"discord.js": "^14.28.1"
 	},
 	"scripts": {
-		"dev": "tsx --env-file=.env ./src/deploy-guild.ts && tsx --env-file=.env ./src/index.ts",
-		"start": "tsx --env-file=.env ./src/deploy-global.ts && tsx --env-file=.env ./src/index.ts"
+		"dev": "tsx --env-file=.env ./src/index.ts",
+		"start": "tsx --env-file=.env ./src/index.ts",
+		"deploy:guild": "tsx --env-file=.env ./src/deploy-guild.ts",
+		"deploy:global": "tsx --env-file=.env ./src/deploy-global.ts"
 	},
 	"devDependencies": {
 		"@types/node": "^25.5.0",
