@@ -9,9 +9,9 @@
 		"deploy:global": "tsx --env-file=.env ./src/deploy-global.ts"
 	},
 	"devDependencies": {
-		"@types/node": "^25.5.0",
-		"tsx": "^4.21.0",
-		"typescript": "^5.9.3"
+		"@types/node": "^26.6.11",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
 	},
 	"type": "module",
 	"allowScripts": {
