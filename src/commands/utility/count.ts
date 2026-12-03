@@ -51,7 +51,6 @@ async function countMessages(
         for (const message of messages.values()) {
           earliest = message;
         }
-        await new Promise((resolve) => setTimeout(resolve, 40)); // Discord rate limit
         return (
           messages.size +
           (await countMessages(
