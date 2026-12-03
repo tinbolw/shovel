@@ -53,7 +53,7 @@ client.login(process.env.TOKEN);
 
 client.on(Events.InteractionCreate, async interaction => {
 	if (!interaction.isChatInputCommand()) return;
-	if (interaction.user.id !== "266413889682407428") {
+	if (interaction.user.id !== process.env.ALLOWED_USER_ID) {
 		await interaction.reply({ content: 'Insufficient permissions.' });
 		return;
 	}
