@@ -1,24 +1,26 @@
-import { fetchMessageData } from '../../lib/messages.js';
-import { SlashCommandBuilder, TextChannel } from 'discord.js';
-import type { ChatInputCommandInteraction } from 'discord.js';
-import * as fs from 'fs';
+import { fetchMessageData } from "../../lib/messages.js";
+import { SlashCommandBuilder, TextChannel } from "discord.js";
+import type { ChatInputCommandInteraction } from "discord.js";
+import * as fs from "fs";
 
 export default {
   data: new SlashCommandBuilder()
-    .setName('scrape')
-    .setDescription('Scrape all of the messages of a channel.')
+    .setName("scrape")
+    .setDescription("Scrape all of the messages of a channel.")
     .addChannelOption((option) =>
       option
         .setName("channel")
         .setDescription("the target channel")
-        .setRequired(true))
-    .addStringOption((option) => 
+        .setRequired(true),
+    )
+    .addStringOption((option) =>
       option
         .setName("messageid")
         .setDescription("the id of the message")
-        .setRequired(true)),
+        .setRequired(true),
+    ),
   async execute(interaction: ChatInputCommandInteraction) {
-    await interaction.reply('Pong!');
+    await interaction.reply("Pong!");
     const channel = interaction.options.getChannel("channel");
     const messageId = interaction.options.getString("messageid");
     // console.log(channel);
@@ -30,13 +32,16 @@ export default {
       const latest = await channel.messages.fetch(messageId as string);
       console.log(latest);
       const completeMessage = await fetchMessageData(latest);
-      fs.writeFile('./dump/completeMessage.json', JSON.stringify(completeMessage), err => {
-        if (err) {
-          console.error(err);
-        } else {
-
-        }
-      })
+      fs.writeFile(
+        "./dump/completeMessage.json",
+        JSON.stringify(completeMessage),
+        (err) => {
+          if (err) {
+            console.error(err);
+          } else {
+          }
+        },
+      );
       console.log("Complete");
     }
   },
