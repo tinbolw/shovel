@@ -92,7 +92,9 @@ export default {
       }
     }
 
-    console.log(`Counted ${total} messages in ${channel.name}.`);
+    const result = `Counted ${total} messages in ${channel.name}.`;
+    console.log(result);
+    await interaction.editReply(result);
   },
 };
 
@@ -154,7 +156,6 @@ async function countMessages(
           ))
         );
       } else {
-        console.log(`Finished counting ${messageManager.channel.name}.`);
         return 0;
       }
     });
