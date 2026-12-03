@@ -7,7 +7,9 @@
     "watch": "tsx watch --env-file=.env ./src/index.ts",
     "start": "tsx --env-file=.env ./src/index.ts",
     "deploy:guild": "tsx --env-file=.env ./src/deploy-guild.ts",
-    "deploy:global": "tsx --env-file=.env ./src/deploy-global.ts"
+    "deploy:global": "tsx --env-file=.env ./src/deploy-global.ts",
+    "delete:guild": "tsx --env-file=.env ./src/delete-guild.ts",
+    "delete:global": "tsx --env-file=.env ./src/delete-global.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
