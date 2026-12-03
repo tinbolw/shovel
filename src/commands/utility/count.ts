@@ -14,14 +14,17 @@ export default {
 		// 	console.log(num);
 		// }
 		await countMessages((channel as TextChannel).messages);
-		console.log('complete');
 	},
 };
 
 async function countMessages(messageManager: GuildMessageManager, before?: string, progress = 0): Promise<number> {
 	return await messageManager.fetch({ limit: 100, before: before }).then(async (messages) => {
-		console.log(`Counting ${messageManager.channel.name}: ${progress} messages so far...`);
-		if (messages.size !== 0) {
+	const status = `Counting ${messageManager.channel.name}: ${progress} messages so far...`;
+	if (process.stdout.isTTY) {
+		process.stdout.write(`\r${status}${messages.size === 0 ? '\n' : ''}`);
+  }
+
+	if (messages.size !== 0) {
 			let earliest;
 			for (const message of messages.values()) {
 				earliest = message;
@@ -29,6 +32,7 @@ async function countMessages(messageManager: GuildMessageManager, before?: strin
 			await new Promise(resolve => setTimeout(resolve, 40)); // Discord rate limit
 			return messages.size + await countMessages(messageManager, earliest?.id, progress + messages.size);
 		} else {
+		console.log(`Finished counting ${messageManager.channel.name}.`);
 			return 0;
 		}
 	})
